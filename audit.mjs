@@ -6,7 +6,10 @@ export function audit(event, keyField="ledger.snapshot"){
     const d=s.data||{},key=d[keyField];
     if(s.op==="gen_ai.execute_tool"){
       tools++;
-      if(s.status==="ok" && key!=null) completed.set(key,Math.min(completed.get(key)??Infinity,s.timestamp));
+      // Reading the order is only a prerequisite. A fulfilled request needs a terminal result.
+      const terminal=d["ledger.workflow"]!=="order_support" ||
+        ["read_pickup_desk","track_parcel"].includes(d["gen_ai.tool.name"]);
+      if(terminal && s.status==="ok" && key!=null) completed.set(key,Math.min(completed.get(key)??Infinity,s.timestamp));
       else if(s.status && s.status!=="ok") errors++;
     }
     if(s.op!=="gen_ai.chat") continue;

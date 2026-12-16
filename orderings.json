@@ -1,0 +1,938 @@
+[
+  {
+    "order": "0123",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "0132",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "0213",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 2
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 2
+      }
+    ]
+  },
+  {
+    "order": "0231",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "0312",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "0321",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "1023",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "1032",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "1203",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "1230",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "1302",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 2
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 2
+      }
+    ]
+  },
+  {
+    "order": "1320",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 2
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 2
+      }
+    ]
+  },
+  {
+    "order": "2013",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "2031",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "2103",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "2130",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "2301",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "2310",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "3012",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "3021",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "3102",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "3120",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "3201",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  },
+  {
+    "order": "3210",
+    "Checkpoint": [
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      },
+      {
+        "choice": "pickup",
+        "input": 70,
+        "output": 1
+      }
+    ],
+    "Bare": [
+      {
+        "choice": "pickup",
+        "input": 64,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 64,
+        "output": 1
+      }
+    ],
+    "Blind": [
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      },
+      {
+        "choice": "shipping",
+        "input": 63,
+        "output": 1
+      }
+    ]
+  }
+]
