@@ -138,15 +138,19 @@ th,td{font-size:15px}
 <section class="box" id="spans">
 <small>02 &nbsp; / &nbsp; SQLite order support</small><h2>Which savings preserved all 12 answers?</h2>
 <p>Four pages of synthetic tickets overlap at three boundaries. A single injected outage makes the second attempt at order 507 essential. Order 501 changes from pickup to shipping at revision 2.</p>
-<div class="scroll"><table><thead><tr><th>Policy</th><th>Calls</th><th>Tools</th><th>Tokens</th><th>Correct</th><th>Saved if correct</th><th>Local time</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="note">One warmed run per policy. Every policy except full history uses the success guard. The direct rule reads the structured field without calling the model. Local times include SQLite and routing, exclude setup and verification.</p>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Calls</th><th>Tools</th><th>Tokens</th><th>Correct</th><th>Saved if correct</th><th>Local time</th><th>Sentry root</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">One warmed run per policy. Every policy except full history uses the success guard. The direct rule reads the structured field without calling the model. Local times include SQLite and routing, exclude setup and verification. Sentry root times include verification.</p>
 <div class="actions" id="choose"></div><div id="turns"></div>
 <div id="detail" aria-live="polite"></div><div id="traceLabel" class="mono"></div>
 <p class="note" id="recount"></p>
+<details id="detector"><summary>What if any successful tool counted as a finished job?</summary>
+<p>Try both definitions on the full-history trace. A lookup of the order tells us where to look next. Only the pickup desk or parcel tracker can answer the question.</p>
+<div class="actions"><button id="any">Any successful tool</button><button id="terminal">Only the final lookup</button></div>
+<p id="flags" aria-live="polite"></p></details>
 <details><summary>What did the agent see?</summary><p>All customers ask “Where is my order?” A tool retrieves a synthetic order revision. The full-history router sees the previous questions, rows, choices and replies, then the current row. The named checkpoint keeps just {"fulfillment":"shipping"} or its pickup equivalent. Value only keeps the plain word. Question only removes the lookup result. All three use the same four examples. Wrong tool choices leave requests unresolved. A separate answer key checks every exact location or arrival estimate.</p></details>
 </section>
 <section class="box"><small>Check the evidence</small><h2>Reproduce it without an API key</h2>
-<p>These are recordings of real local inference over synthetic records. Sentry returned matching event IDs for the five support transactions. This browser reconstruction uses the captured SDK spans. The rule control and prompt-order probes stayed local.</p>
+<p>These are recordings of real local inference over synthetic records. All five support traces were checked in Sentry Agent Activity. The displayed span counts, per-call tokens and order of tool calls matched the SDK captures replayed here. The rule control and prompt-order probes stayed local.</p>
 <div class="linkrow"><a href="support-traces.json" download>Five support traces</a><a href="orderings.json" download>24 orderings</a><a href="reproduce.zip" download>Run both workflows ↓</a><a href="./#evidence">Hosted meter screenshots</a></div></section>
 <footer class="mono">EchoLedger / No live inference or account required</footer>
 </main>
@@ -222,6 +226,7 @@ permutations.forEach((r,i)=>{
  b.onclick=()=>pick(i);$('perms').append(b)
 });
 $('original').onclick=()=>pick(0);$('reverse').onclick=()=>pick(23);pick(0);
+const hosted=[{"policy":"History","traceID":"4b00e3d102e940bab43d6309268ebff0","spanCount":"44","calls":14,"tools":29,"rootDuration":"636.78ms","chatTokens":4804},{"policy":"Guard","traceID":"425ad92668ab4b7cbbf741f34d3603ae","spanCount":"40","calls":12,"tools":25,"rootDuration":"273.07ms","chatTokens":3640},{"policy":"Checkpoint","traceID":"1a7c7d0f5bd6496ba16bcff4635d3fed","spanCount":"40","calls":12,"tools":25,"rootDuration":"149.70ms","chatTokens":852},{"policy":"Bare","traceID":"ed43245ead72487d9a2ac0d0884aa106","spanCount":"40","calls":12,"tools":25,"rootDuration":"147.11ms","chatTokens":780},{"policy":"Blind","traceID":"12a41a9079904b658313c0cbea817622","spanCount":"40","calls":12,"tools":25,"rootDuration":"146.53ms","chatTokens":768}];
 const analysis=runs.map((r,i)=>{
  const e=tx.find(s=>s.contexts.trace.trace_id===r.trace);
  const result=i===5?{calls:0,total:0,tools:e.spans.filter(s=>s.op==='gen_ai.execute_tool').length}:audit(e);
@@ -230,7 +235,7 @@ const analysis=runs.map((r,i)=>{
  if(result.total!==r.total||result.tools!==r.tools||correct!==r.correct)throw Error('Capture mismatch');
  return {e,result,correct};
 });
-$('rows').innerHTML=analysis.map(({result:a,correct},i)=>'<tr><td>'+labels[i]+'</td><td>'+a.calls+'</td><td>'+a.tools+'</td><td>'+fmt(a.total)+'</td><td class="'+(correct===12?'good':'bad')+'">'+correct+'/12</td><td>'+(i===0?'Baseline':correct!==12?'Rejected':(100*(1-a.total/history.total)).toFixed(1)+'%')+'</td><td>'+runs[i].ms+' ms</td></tr>').join('');
+$('rows').innerHTML=analysis.map(({result:a,correct},i)=>'<tr><td>'+labels[i]+'</td><td>'+a.calls+'</td><td>'+a.tools+'</td><td>'+fmt(a.total)+'</td><td class="'+(correct===12?'good':'bad')+'">'+correct+'/12</td><td>'+(i===0?'Baseline':correct!==12?'Rejected':(100*(1-a.total/history.total)).toFixed(1)+'%')+'</td><td>'+runs[i].ms+' ms</td><td>'+(hosted.find(x=>x.traceID===runs[i].trace)?.rootDuration||'Local only')+'</td></tr>').join('');
 let selected=2,turn=9;
 function inspect(t){
  turn=t;const r=runs[selected],s=r.steps[t-1],spans=analysis[selected].e.spans.filter(x=>x.data['ledger.turn']===t);
@@ -257,4 +262,12 @@ labels.forEach((label,i)=>{const b=document.createElement('button');b.textConten
 choose(2);
 const auditBase=analysis[0].result,skipped=auditBase.replayed,savings=auditBase.total-analysis[1].result.total;
 $('recount').textContent='Audit · '+tx.slice(0,5).reduce((n,e)=>n+1+e.spans.length,0)+' support spans across five AI runs. Repeats on turns '+auditBase.rows.filter(r=>r.repeat).map(r=>r.turn).join(' and ')+' cost '+skipped+' tokens directly. The guard saved another '+(savings-skipped)+' in later prompts.';
+function recount(naive){
+ const copy=structuredClone(analysis[0].e);
+ if(naive)for(const s of copy.spans)delete s.data["ledger.workflow"];
+ const result=audit(copy),flagged=result.rows.filter(r=>r.repeat);
+ $('any').setAttribute('aria-pressed',naive);$('terminal').setAttribute('aria-pressed',!naive);
+ $('flags').textContent=flagged.length+' of '+result.calls+' calls flagged · '+fmt(result.replayed)+' tokens · Turns '+flagged.map(r=>r.turn).join(', ')+'. '+(naive?'This counts each initial order lookup as completion, producing 12 false positives.':'The retry at turn nine is safe. Its previous lookup failed.');
+}
+$('any').onclick=()=>recount(true);$('terminal').onclick=()=>recount(false);recount(true);
 </script></html>
