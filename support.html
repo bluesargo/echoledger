@@ -110,9 +110,12 @@ th,td{font-size:15px}
 .bad{color:var(--fire)}.good{color:var(--sea)}
 .note{font-size:14px}
 @media(max-width:860px){.grid,#pair .grid{grid-template-columns:1fr}.axis{display:block}.axis div:first-child{display:flex;flex-wrap:wrap;gap:6px;line-height:1.5;margin-top:12px;font-size:12px}#perms{grid-template-columns:repeat(12,1fr);gap:3px}#turns{grid-template-columns:repeat(5,1fr)}.fact{padding:16px}.fact h2{font-size:24px}#pair{padding:12px}#pair pre{font-size:12px}.actions button{padding:7px;font-size:13px}.path{gap:6px}.path b{font-size:13px}.linkrow{font-size:14px}th,td{font-size:14px}}
+#lab{scroll-margin:16px}#faults{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;font-weight:600;font-size:14px}#faults select{display:block;width:100%;background:white;color:#113335;font:inherit;border-radius:8px;border:1px solid #8ca49d;margin-top:5px;padding:10px}
+#lab .scroll{margin:14px 0}#lab .actions #sweep{background:#007864;color:white}#verdictLab{font-weight:600;color:var(--ink)}
+@media(max-width:700px){#faults{grid-template-columns:1fr;gap:8px}}
 </style>
 <main>
-<header><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#13363a"/><path stroke="#a9edbd" stroke-width="3" fill="none" d="M5 18h5l3-9 6 16 4-10 2 3h4"/></svg>EchoLedger</div><div class="links"><a href="./#demo">▶ Watch 1:51 demo</a><a href="./">01 · Meters</a><a href="#experiment">24 orderings</a><a href="#spans">Trace audit</a></div></header>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#13363a"/><path stroke="#a9edbd" stroke-width="3" fill="none" d="M5 18h5l3-9 6 16 4-10 2 3h4"/></svg>EchoLedger</div><div class="links"><a href="./#demo">▶ Watch 1:51 demo</a><a href="./">01 · Meters</a><a href="#lab">125 scenarios</a><a href="#experiment">24 orderings</a><a href="#spans">Trace audit</a></div></header>
 <h1>Would you skip turn nine?</h1>
 <p>Two agents see the same request twice. Only one can safely skip it. Try a guard against the two recorded queues.</p>
 <section class="box" id="case">
@@ -126,6 +129,16 @@ th,td{font-size:15px}
 <p id="recover"></p></div></section>
 <p id="verdict" aria-live="polite"></p>
 </section>
+<section class="box" id="lab">
+<small>Stress test · Local simulation using recorded answers</small>
+<h2>Can a successful tool still leave the job unfinished?</h2>
+<p>Change the first attempt for each repeated order. Every second attempt can return a valid answer if allowed to run. A policy passes only when all 12 answers match the original answer key.</p>
+<div id="faults" class="grid"></div>
+<div class="actions"><button id="recorded">Recorded outage</button><button id="pending">Parcel still pending</button><button id="old">Stale revision</button><button id="sweep">Run all 125 combinations</button></div>
+<div class="scroll"><table><thead><tr><th>When to suppress a repeat</th><th>Turn 9</th><th>Answers</th><th>Missed orders</th><th>All 125</th></tr></thead><tbody id="labrows"></tbody></table></div>
+<p id="verdictLab" aria-live="polite"></p>
+<p class="note">Five possible first attempts for each of three repeated orders give 5³ combinations. Only the original outage was traced. The simulation holds the recorded tool choices fixed. Counts describe this designed test set, not real-world failure rates.</p>
+</section>
 <section class="box" id="experiment">
 <div class="flex"><div><small>02 &nbsp; / &nbsp; Local model experiment</small><h2>Same facts. Different tool.</h2></div>
 <div class="actions" style="margin:0"><button id="original">Original order</button><button id="reverse">Reverse examples</button></div></div>
@@ -138,8 +151,8 @@ th,td{font-size:15px}
 <section class="box" id="spans">
 <small>02 &nbsp; / &nbsp; SQLite order support</small><h2>Which savings preserved all 12 answers?</h2>
 <p>Four pages of synthetic tickets overlap at three boundaries. A single injected outage makes the second attempt at order 507 essential. Order 501 changes from pickup to shipping at revision 2.</p>
-<div class="scroll"><table><thead><tr><th>Policy</th><th>Calls</th><th>Tools</th><th>Tokens</th><th>Correct</th><th>Saved if correct</th><th>Local time</th><th>Sentry root</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="note">One warmed run per policy. Every policy except full history uses the success guard. The direct rule reads the structured field without calling the model. Local times include SQLite and routing, exclude setup and verification. Sentry root times include verification.</p>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Calls</th><th>Tools</th><th>Tokens</th><th>Correct</th><th>Saved if correct</th><th>Local time</th><th>Sentry root</th><th>Local median</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Local time and Sentry root show one recorded run per policy. The separate local median rotates all six policies through every position once. Every policy except full history uses the success guard. The direct rule reads the structured field without calling the model. Local times include SQLite and routing, exclude setup and verification. Sentry root times include verification.</p>
 <div class="actions" id="choose"></div><div id="turns"></div>
 <div id="detail" aria-live="polite"></div><div id="traceLabel" class="mono"></div>
 <p class="note" id="recount"></p>
@@ -227,6 +240,7 @@ permutations.forEach((r,i)=>{
 });
 $('original').onclick=()=>pick(0);$('reverse').onclick=()=>pick(23);pick(0);
 const hosted=[{"policy":"History","traceID":"4b00e3d102e940bab43d6309268ebff0","spanCount":"44","calls":14,"tools":29,"rootDuration":"636.78ms","chatTokens":4804},{"policy":"Guard","traceID":"425ad92668ab4b7cbbf741f34d3603ae","spanCount":"40","calls":12,"tools":25,"rootDuration":"273.07ms","chatTokens":3640},{"policy":"Checkpoint","traceID":"1a7c7d0f5bd6496ba16bcff4635d3fed","spanCount":"40","calls":12,"tools":25,"rootDuration":"149.70ms","chatTokens":852},{"policy":"Bare","traceID":"ed43245ead72487d9a2ac0d0884aa106","spanCount":"40","calls":12,"tools":25,"rootDuration":"147.11ms","chatTokens":780},{"policy":"Blind","traceID":"12a41a9079904b658313c0cbea817622","spanCount":"40","calls":12,"tools":25,"rootDuration":"146.53ms","chatTokens":768}];
+const medians=[355.605, 265.68, 147.025, 141.845, 144.92, 0.475];
 const analysis=runs.map((r,i)=>{
  const e=tx.find(s=>s.contexts.trace.trace_id===r.trace);
  const result=i===5?{calls:0,total:0,tools:e.spans.filter(s=>s.op==='gen_ai.execute_tool').length}:audit(e);
@@ -235,7 +249,7 @@ const analysis=runs.map((r,i)=>{
  if(result.total!==r.total||result.tools!==r.tools||correct!==r.correct)throw Error('Capture mismatch');
  return {e,result,correct};
 });
-$('rows').innerHTML=analysis.map(({result:a,correct},i)=>'<tr><td>'+labels[i]+'</td><td>'+a.calls+'</td><td>'+a.tools+'</td><td>'+fmt(a.total)+'</td><td class="'+(correct===12?'good':'bad')+'">'+correct+'/12</td><td>'+(i===0?'Baseline':correct!==12?'Rejected':(100*(1-a.total/history.total)).toFixed(1)+'%')+'</td><td>'+runs[i].ms+' ms</td><td>'+(hosted.find(x=>x.traceID===runs[i].trace)?.rootDuration||'Local only')+'</td></tr>').join('');
+$('rows').innerHTML=analysis.map(({result:a,correct},i)=>'<tr><td>'+labels[i]+'</td><td>'+a.calls+'</td><td>'+a.tools+'</td><td>'+fmt(a.total)+'</td><td class="'+(correct===12?'good':'bad')+'">'+correct+'/12</td><td>'+(i===0?'Baseline':correct!==12?'Rejected':(100*(1-a.total/history.total)).toFixed(1)+'%')+'</td><td>'+runs[i].ms+' ms</td><td>'+(hosted.find(x=>x.traceID===runs[i].trace)?.rootDuration||'Local only')+'</td><td>'+medians[i].toFixed(1)+' ms</td></tr>').join('');
 let selected=2,turn=9;
 function inspect(t){
  turn=t;const r=runs[selected],s=r.steps[t-1],spans=analysis[selected].e.spans.filter(x=>x.data['ledger.turn']===t);
@@ -270,4 +284,63 @@ function recount(naive){
  $('flags').textContent=flagged.length+' of '+result.calls+' calls flagged · '+fmt(result.replayed)+' tokens · Turns '+flagged.map(r=>r.turn).join(', ')+'. '+(naive?'This counts each initial order lookup as completion, producing 12 false positives.':'The retry at turn nine is safe. Its previous lookup failed.');
 }
 $('any').onclick=()=>recount(true);$('terminal').onclick=()=>recount(false);recount(true);
+(function(){
+ const {steps}=named;
+ const observed=new Map(steps.filter(s=>s.outcome==='resolved').map(s=>[s.id,s]));
+ const keys=[...new Set(steps.map(s=>s.id))];
+ const pairs=keys.filter(k=>steps.filter(s=>s.id===k).length===2);
+ const variants=["ready","lookup_error","tool_error","pending","wrong_revision"];
+const policies=["arrival","order","tool","validated"];
+const complete=(id,r)=>r?.state==="ready" && r.snapshot===id && typeof r.location==="string" && !!r.location.trim();
+function fixture(id,mode){
+ const answer=observed.get(id);
+ if(mode==="lookup_error")return {lookup:false,ok:false};
+ if(mode==="tool_error")return {lookup:true,ok:false};
+ if(mode==="pending")return {lookup:true,ok:true,result:{state:"pending",snapshot:id}};
+ if(mode==="wrong_revision")return {lookup:true,ok:true,result:{state:"ready",snapshot:id.split("@")[0]+"@0",location:"Old dispatch location"}};
+ return {lookup:true,ok:true,result:{state:"ready",snapshot:id,location:answer.reply}};
+}
+function replay(modes,policy){
+ const arrivals=new Set(),done=new Set(),answers={},performed=[],skipped=[];
+ for(const {id,turn} of steps){
+   const first=!arrivals.has(id);
+   arrivals.add(id);
+   if(done.has(id)){skipped.push(turn);continue}
+   const mode=first&&pairs.includes(id)?modes[pairs.indexOf(id)]:"ready";
+   const reply=fixture(id,mode);
+   const accepted=reply.ok&&complete(id,reply.result);
+   if(accepted)answers[id]=reply.result.location;
+   if(({arrival:true,order:reply.lookup,tool:reply.ok,validated:accepted})[policy])done.add(id);
+   performed.push({turn,id,mode,accepted});
+ }
+ const missing=keys.filter(k=>answers[k]!==expected[k]);
+ return {correct:missing.length===0,missing,skipped,performed};
+}
+
+ const names=['On arrival','After get_order succeeds','After final tool succeeds','After validating the answer'];
+ const options=['Ready, correct revision','Order lookup failed','Final tool failed','OK, still pending','OK, wrong revision'];
+ const selects=pairs.map((id,i)=>{
+  const label=document.createElement('label');label.textContent='Order '+id;
+  const select=document.createElement('select');
+  select.setAttribute('aria-label','Order '+id);
+  variants.forEach((v,n)=>select.append(new Option(options[n],v)));
+  label.append(select);$('faults').append(label);
+  select.onchange=render;return select;
+ });
+ let sweep=null;
+ function render(){
+  const modes=selects.map(el=>el.value);
+  const summaries=policies.map(p=>replay(modes,p));
+  $('labrows').innerHTML=summaries.map((r,n)=>'<tr><td>'+names[n]+'</td><td>'+(r.skipped.includes(9)?'Skip':'Retry')+'</td><td class="'+(r.correct?'good':'bad')+'">'+(12-r.missing.length)+'/12</td><td>'+(r.missing.join(', ')||'None')+'</td><td>'+(sweep?sweep[n]+'/125':'—')+'</td></tr>').join('');
+  $('verdictLab').textContent=['Order 507 already has a complete answer. A second call would repeat work.','The first lookup failed. Skipping the second delivery loses order 507.','The order exists, but its parcel lookup failed. Only the final step needs recovery.','The parcel tool returned OK with a pending status. There is no location to reuse.','The parcel tool returned a location for an older revision. A nonempty answer can still be wrong.'][variants.indexOf(modes[1])];
+ }
+ function set(v){selects.forEach((s,i)=>s.value=i===1?v:'ready');render()}
+ $('recorded').onclick=()=>set('lookup_error');$('pending').onclick=()=>set('pending');$('old').onclick=()=>set('wrong_revision');
+ $('sweep').onclick=()=>{
+  sweep=policies.map(policy=>{let pass=0;for(const a of variants)for(const b of variants)for(const c of variants)pass+=Number(replay([a,b,c],policy).correct);return pass});
+  render();$('sweep').textContent='Recheck all 125 combinations';
+ };
+ set('pending');
+})();
+
 </script></html>
